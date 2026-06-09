@@ -11,7 +11,6 @@ function Login() {
   const [model, setModel] = useState({});
   const lginofData = () => {
     model.role = "user";
-    console.log(model);
     Loginfb(model)
       .then((res) => {
         alert(res);
