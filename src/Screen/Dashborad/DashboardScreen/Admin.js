@@ -12,30 +12,24 @@ function Admin() {
   const [correct, setCorrect] = useState([]);
   let params = useParams();
   const id = params.id;
-  // console.log(id);
   const handleInputChange = (e) => {
     setInputValue(e.target.value);
   };
   const AddOptionnota = () => {
     const newItem = { value: inputValue };
-    console.log("sdfsdfsdf", newItem);
-    // const newData = [...data, newItem];
     setData([...data, newItem]);
-    console.log("data", data);
     setInputValue("");
   };
-  console.log("corr", correct);
   const QuizAdd = () => {
     quizalldata.correctQuiz = [...correct];
     quizalldata.OptionQuiz = [...data];
-    console.log("quizalldata", quizalldata);
     FbDataSend(quizalldata, params.id)
       .then((res) => {
         setCorrect([]);
         setData([]);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         3;
       });
   };
